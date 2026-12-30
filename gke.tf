@@ -46,6 +46,13 @@ resource "google_container_node_pool" "primary_nodes" {
   node_count = var.gke_num_nodes
 
   node_config {
+
+    # The Google free tier allows only disk_size 30GB in total, and only disk type 'pd-standard'
+    # If you modify these, you will incur additional costs
+    # Base image requires at least 13GB
+    disk_size_gb = 15 # this is per node
+    disk_type    = "pd-standard"
+
     oauth_scopes = [
       "https://www.googleapis.com/auth/logging.write",
       "https://www.googleapis.com/auth/monitoring",
